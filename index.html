@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEAD SECTOR</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#e8eef5;user-select:none}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#cross{position:absolute;left:50%;top:50%;width:0;height:0}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 3px #000}
+#cross .h{width:10px;height:2px;top:-1px}#cross .v{width:2px;height:10px;left:-1px}
+#cross .l{left:-18px}#cross .r{left:8px}#cross .t{top:-18px}#cross .b{top:8px}
+#cross{transition:transform .08s}
+#hit{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;transition:opacity .25s}
+#hit:before,#hit:after{content:"";position:absolute;left:12px;top:-4px;width:2px;height:34px;background:#fff;transform:rotate(45deg)}
+#hit:after{transform:rotate(-45deg)}
+#hit.kill:before,#hit.kill:after{background:#ff3b3b}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(190,0,0,.85) 100%);opacity:0;transition:opacity .35s}
+#bl{position:absolute;left:28px;bottom:26px}
+#hpbar{width:260px;height:14px;background:rgba(0,0,0,.55);border:1px solid #567;border-radius:3px;overflow:hidden}
+#hpfill{height:100%;width:100%;background:linear-gradient(90deg,#d33,#5d5);transition:width .15s}
+#hptxt{font-size:13px;letter-spacing:2px;margin-bottom:5px;opacity:.85}
+#br{position:absolute;right:30px;bottom:24px;text-align:right}
+#wname{font-size:14px;letter-spacing:3px;opacity:.8}
+#ammo{font-size:54px;font-weight:700;line-height:1;text-shadow:0 0 8px #000}
+#ammo small{font-size:24px;opacity:.65;font-weight:400}
+#tr{position:absolute;right:26px;top:20px;text-align:right;font-size:15px;letter-spacing:2px;text-shadow:0 0 6px #000}
+#tr b{font-size:26px}
+#tl{position:absolute;left:26px;top:20px;font-size:13px;letter-spacing:2px;opacity:.8;text-shadow:0 0 6px #000;line-height:1.7}
+#banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:54px;font-weight:800;letter-spacing:10px;text-shadow:0 0 20px #000;opacity:0;transition:opacity .5s}
+#sub{position:absolute;left:0;right:0;top:calc(22% + 70px);text-align:center;font-size:18px;letter-spacing:4px;opacity:0;transition:opacity .5s}
+#msg{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-size:16px;letter-spacing:3px;opacity:0;transition:opacity .3s;text-shadow:0 0 6px #000}
+#menu{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(20,30,45,.82),rgba(0,0,0,.94));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+#menu h1{font-size:84px;letter-spacing:18px;margin:0;font-weight:900;text-shadow:0 0 30px #c22;color:#f4f6f8}
+#menu h1 span{color:#e33}
+#menu p{margin:10px 0;letter-spacing:3px;opacity:.85}
+#menu .go{margin-top:26px;padding:16px 46px;border:2px solid #e33;font-size:22px;letter-spacing:8px;font-weight:700;animation:pl 1.4s infinite}
+@keyframes pl{50%{background:rgba(220,40,40,.25)}}
+#menu table{margin-top:24px;border-collapse:collapse;font-size:14px;letter-spacing:2px;opacity:.85}
+#menu td{padding:3px 16px;text-align:left}#menu td:first-child{color:#e33;text-align:right}
+</style></head><body>
+<div id="hud">
+ <div id="vig"></div>
+ <div id="cross"><i class="h l"></i><i class="h r"></i><i class="v t"></i><i class="v b"></i></div>
+ <div id="hit"></div>
+ <div id="tl"><div>WAVE <b id="wave">1</b></div><div>KILLS <b id="kills">0</b></div><div id="best"></div></div>
+ <div id="tr">SCORE<br><b id="score">0</b></div>
+ <div id="bl"><div id="hptxt">HEALTH <span id="hpn">100</span></div><div id="hpbar"><div id="hpfill"></div></div></div>
+ <div id="br"><div id="wname">ASSAULT RIFLE</div><div id="ammo">30 <small>/ 120</small></div></div>
+ <div id="banner"></div><div id="sub"></div><div id="msg"></div>
+</div>
+<div id="menu">
+ <h1>DEAD<span>SECTOR</span></h1>
+ <p id="tag">HOLD THE COMPOUND. SURVIVE THE WAVES.</p>
+ <table>
+  <tr><td>WASD</td><td>MOVE</td><td>MOUSE</td><td>AIM / FIRE</td></tr>
+  <tr><td>SHIFT</td><td>SPRINT</td><td>SPACE</td><td>JUMP</td></tr>
+  <tr><td>R</td><td>RELOAD</td><td>1 2 3 / WHEEL</td><td>SWITCH GUN</td></tr>
+ </table>
+ <div class="go" id="gobtn">CLICK TO PLAY</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="./game.js"></script>
+</body></html>
